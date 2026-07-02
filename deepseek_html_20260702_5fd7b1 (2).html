@@ -1,0 +1,1447 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Центр Практика | Йога в Чебоксарах</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600;14..32,700&family=Playfair+Display:wght@600&display=swap" rel="stylesheet" />
+    <style>
+        /* ---- Базовые сбросы и общие стили ---- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #faf8f5;
+            color: #2d2a24;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+        h2 {
+            font-size: 2.4rem;
+            text-align: center;
+            margin-bottom: 40px;
+            color: #3d352a;
+        }
+        h2:after {
+            content: ' ✦';
+            color: #c9a77b;
+        }
+        .btn {
+            display: inline-block;
+            background: #c9a77b;
+            color: #fff;
+            padding: 14px 36px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        .btn:hover {
+            background: #b8926a;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(201, 167, 123, 0.4);
+        }
+        .btn-secondary {
+            background: transparent;
+            color: #c9a77b;
+            border: 2px solid #c9a77b;
+        }
+        .btn-secondary:hover {
+            background: #c9a77b;
+            color: #fff;
+        }
+        section {
+            padding: 70px 0;
+            border-bottom: 1px solid #ede8e1;
+        }
+        section:last-child {
+            border-bottom: none;
+        }
+
+        /* ---- ШАПКА (обновлена) ---- */
+        header {
+            background: #ffffff;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.04);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 12px 0;
+        }
+        .header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #3d352a;
+            white-space: nowrap;
+        }
+        .logo span {
+            color: #c9a77b;
+        }
+        .header-contacts {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            font-size: 0.85rem;
+            color: #4a4137;
+        }
+        .header-contacts .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .header-contacts .contact-item .icon {
+            font-size: 1rem;
+        }
+        .header-contacts .contact-item a {
+            color: #4a4137;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+        .header-contacts .contact-item a:hover {
+            color: #c9a77b;
+        }
+        .header-contacts .divider {
+            color: #ddd6cd;
+        }
+        nav {
+            display: flex;
+            gap: 28px;
+            flex-wrap: wrap;
+            width: 100%;
+            justify-content: center;
+            padding-top: 8px;
+            border-top: 1px solid #f0ebe3;
+            margin-top: 6px;
+        }
+        nav a {
+            text-decoration: none;
+            color: #4a4137;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: 0.3s;
+            position: relative;
+        }
+        nav a:after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #c9a77b;
+            transition: 0.3s;
+        }
+        nav a:hover:after {
+            width: 100%;
+        }
+        nav a:hover {
+            color: #c9a77b;
+        }
+
+        /* ---- Герой ---- */
+        #home {
+            padding: 60px 0 80px;
+            background: linear-gradient(135deg, #faf8f5 0%, #f0ebe3 100%);
+            border-bottom: none;
+        }
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        .hero-text h1 {
+            font-size: 3.2rem;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+        .hero-text h1 span {
+            color: #c9a77b;
+        }
+        .hero-text p {
+            font-size: 1.15rem;
+            color: #5f5546;
+            margin-bottom: 30px;
+            max-width: 500px;
+        }
+        .hero-image {
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300"><rect width="400" height="300" fill="%23e8dfd6" rx="20"/><circle cx="200" cy="130" r="50" fill="%23c9a77b" opacity="0.3"/><circle cx="200" cy="130" r="30" fill="%23c9a77b" opacity="0.6"/><path d="M150 200 L250 200 L230 260 L170 260 Z" fill="%23b8926a" opacity="0.5"/><circle cx="180" cy="105" r="8" fill="%23fff" opacity="0.7"/><circle cx="220" cy="105" r="8" fill="%23fff" opacity="0.7"/><path d="M120 80 Q160 40 200 80 Q240 40 280 80" stroke="%23c9a77b" stroke-width="4" fill="none" opacity="0.4"/></svg>') no-repeat center;
+            background-size: contain;
+            min-height: 300px;
+            border-radius: 30px;
+        }
+
+        /* ---- Направления ---- */
+        .directions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+        }
+        .dir-item {
+            background: #fff;
+            padding: 30px 20px;
+            text-align: center;
+            border-radius: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+            transition: 0.3s;
+        }
+        .dir-item:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+        }
+        .dir-item .icon {
+            font-size: 2.6rem;
+            margin-bottom: 10px;
+            display: inline-block;
+        }
+        .dir-item h3 {
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        .dir-item p {
+            font-size: 0.9rem;
+            color: #7a6e5e;
+            margin-top: 6px;
+        }
+
+        /* ---- ГАЛЕРЕЯ "Наше пространство" ---- */
+        .gallery-container {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            background: #fff;
+        }
+        .gallery-slides {
+            display: flex;
+            transition: transform 0.6s ease-in-out;
+        }
+        .gallery-slide {
+            min-width: 100%;
+            aspect-ratio: 16 / 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #e8dfd6;
+            color: #b8926a;
+            font-size: 1.2rem;
+            padding: 20px;
+            text-align: center;
+        }
+        .gallery-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .gallery-slide .placeholder-text {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+        .gallery-slide .placeholder-text .icon-big {
+            font-size: 4rem;
+        }
+        .gallery-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.8);
+            border: none;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            font-size: 1.8rem;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #2d2a24;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 10;
+        }
+        .gallery-btn:hover {
+            background: #fff;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+        }
+        .gallery-btn.prev {
+            left: 16px;
+        }
+        .gallery-btn.next {
+            right: 16px;
+        }
+        .gallery-dots {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 20px;
+        }
+        .gallery-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #ddd6cd;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+            padding: 0;
+        }
+        .gallery-dot.active {
+            background: #c9a77b;
+            transform: scale(1.2);
+        }
+        .gallery-dot:hover {
+            background: #b8926a;
+        }
+
+        /* ---- Тренеры ---- */
+        .trainers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 35px;
+        }
+        .trainer-card {
+            background: #fff;
+            border-radius: 24px;
+            padding: 25px 20px 20px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+            transition: 0.3s;
+        }
+        .trainer-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.07);
+        }
+        .trainer-avatar {
+            width: 100px;
+            height: 100px;
+            background: #e8dfd6;
+            border-radius: 50%;
+            margin: 0 auto 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.8rem;
+            color: #b8926a;
+            overflow: hidden;
+        }
+        .trainer-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+        .trainer-card h3 {
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        .trainer-card .spec {
+            color: #c9a77b;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .trainer-card p {
+            font-size: 0.9rem;
+            color: #6b6153;
+            margin-top: 6px;
+        }
+
+        /* ===== КАЛЕНДАРЬ С ВКЛАДКАМИ ===== */
+        #schedule {
+            background: #ffffff;
+        }
+        .schedule-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        .schedule-tab {
+            padding: 12px 32px;
+            border-radius: 50px;
+            border: 2px solid #ede8e1;
+            background: transparent;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            color: #4a4137;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .schedule-tab:hover {
+            border-color: #c9a77b;
+            color: #c9a77b;
+        }
+        .schedule-tab.active {
+            background: #c9a77b;
+            border-color: #c9a77b;
+            color: #fff;
+        }
+        .schedule-tab.active:hover {
+            background: #b8926a;
+            border-color: #b8926a;
+        }
+
+        .calendar-tab-content {
+            display: none;
+        }
+        .calendar-tab-content.active {
+            display: block;
+            animation: fadeInUp 0.5s ease-out;
+        }
+
+        .calendar-wrapper {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 30px;
+            padding: 30px 30px 20px 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.06);
+            border: 2px solid #c9a77b;
+            position: relative;
+            animation: fadeInUp 0.8s ease-out;
+        }
+        .calendar-wrapper::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            background: linear-gradient(135deg, #faf8f5, #f0ebe3);
+            border-radius: 40px;
+            z-index: -1;
+            opacity: 0.6;
+        }
+        .calendar-icon {
+            text-align: center;
+            font-size: 2.8rem;
+            margin-bottom: 16px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+        }
+        .calendar-icon span {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            color: #3d352a;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+        .calendar-icon .icon-line {
+            flex: 1;
+            max-width: 80px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #c9a77b, transparent);
+        }
+        .calendar-wrapper iframe {
+            width: 100% !important;
+            height: 600px !important;
+            border-radius: 16px;
+            display: block;
+            border: 1px solid #ede8e1;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        @media (max-width: 768px) {
+            .calendar-wrapper {
+                padding: 15px 15px 10px 15px;
+                border-radius: 20px;
+            }
+            .calendar-wrapper::before {
+                border-radius: 28px;
+                top: -6px;
+                left: -6px;
+                right: -6px;
+                bottom: -6px;
+            }
+            .calendar-wrapper iframe {
+                height: 450px !important;
+                border-radius: 12px;
+            }
+            .calendar-icon {
+                font-size: 2rem;
+                margin-bottom: 10px;
+            }
+            .calendar-icon span {
+                font-size: 1rem;
+            }
+            .calendar-icon .icon-line {
+                max-width: 40px;
+            }
+            .schedule-tab {
+                padding: 8px 20px;
+                font-size: 0.85rem;
+            }
+        }
+        @media (max-width: 480px) {
+            .calendar-wrapper iframe {
+                height: 350px !important;
+            }
+        }
+
+        /* ---- АНИМАЦИИ ДЛЯ ЭЛЕМЕНТОВ ---- */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                        transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .float-animation {
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* ---- СТИЛИ ДЛЯ БЛОКА ОТЗЫВОВ ---- */
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+        .review-card {
+            background: #fff;
+            padding: 30px 25px;
+            border-radius: 24px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            text-align: center;
+            transition: 0.4s;
+            border: 1px solid #f0ebe3;
+        }
+        .review-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.08);
+            border-color: #c9a77b;
+        }
+        .review-card .review-icon {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+        .review-card .review-text {
+            font-style: italic;
+            color: #4a4137;
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+        .review-card .review-author {
+            font-weight: 600;
+            color: #c9a77b;
+            font-size: 0.9rem;
+        }
+        .review-card .review-author span {
+            display: block;
+            font-weight: 400;
+            color: #7a6e5e;
+            font-size: 0.8rem;
+            margin-top: 4px;
+        }
+
+        /* ---- ЗАЯВКА НА ПРОБНУЮ ТРЕНИРОВКУ ---- */
+        #trial {
+            background: linear-gradient(135deg, #f8f4ef 0%, #f0ebe3 100%);
+        }
+        .trial-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: start;
+        }
+        .trial-info h3 {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: #3d352a;
+            margin-bottom: 20px;
+        }
+        .trial-info ul {
+            list-style: none;
+            padding: 0;
+        }
+        .trial-info ul li {
+            padding: 10px 0;
+            font-size: 1.05rem;
+            border-bottom: 1px solid #ede8e1;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .trial-info ul li:last-child {
+            border-bottom: none;
+        }
+        .trial-info .check {
+            color: #c9a77b;
+            font-size: 1.4rem;
+        }
+
+        .trial-form {
+            background: #fff;
+            padding: 40px 35px;
+            border-radius: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.06);
+        }
+        .trial-form h3 {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.3rem;
+            text-align: center;
+            margin-bottom: 24px;
+            color: #3d352a;
+        }
+        .trial-form label {
+            font-weight: 600;
+            font-size: 0.85rem;
+            display: block;
+            margin-bottom: 4px;
+            color: #4a4137;
+        }
+        .trial-form input,
+        .trial-form select,
+        .trial-form textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #ddd6cd;
+            border-radius: 14px;
+            margin-bottom: 18px;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            background: #fcfaf8;
+            transition: 0.3s;
+        }
+        .trial-form input:focus,
+        .trial-form select:focus,
+        .trial-form textarea:focus {
+            outline: none;
+            border-color: #c9a77b;
+            box-shadow: 0 0 0 4px rgba(201, 167, 123, 0.15);
+            background: #fff;
+        }
+        .trial-form textarea {
+            height: 80px;
+            resize: vertical;
+        }
+        .trial-form .btn {
+            width: 100%;
+            padding: 16px;
+            font-size: 1.1rem;
+        }
+        #trialFeedback {
+            margin-top: 16px;
+            text-align: center;
+            font-weight: 600;
+            color: #c9a77b;
+        }
+
+        /* ---- КАРТА + КОНТАКТЫ ---- */
+        .contacts-map-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+        .contact-info p {
+            font-size: 1.05rem;
+            padding: 8px 0;
+        }
+        .contact-info strong {
+            color: #3d352a;
+        }
+        .contact-info .icon {
+            margin-right: 12px;
+        }
+        .map-container {
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            height: 100%;
+            min-height: 320px;
+        }
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            min-height: 320px;
+            border: 0;
+            display: block;
+        }
+
+        /* ---- Футер ---- */
+        footer {
+            background: #2d2a24;
+            color: #cbc3b8;
+            padding: 30px 0;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+        footer span {
+            color: #c9a77b;
+        }
+
+        /* ---- ВСПЛЫВАЮЩЕЕ ОКНО ---- */
+        .popup-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(45, 42, 36, 0.7);
+            backdrop-filter: blur(4px);
+            z-index: 999;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.4s ease;
+        }
+        .popup-overlay.active {
+            display: flex;
+        }
+        .popup-content {
+            background: #fff;
+            max-width: 480px;
+            width: 90%;
+            padding: 40px 35px;
+            border-radius: 30px;
+            text-align: center;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.3);
+            position: relative;
+            animation: slideUp 0.4s ease;
+        }
+        .popup-close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 2rem;
+            line-height: 1;
+            color: #aaa;
+            cursor: pointer;
+            transition: 0.3s;
+            background: none;
+            border: none;
+        }
+        .popup-close:hover {
+            color: #2d2a24;
+            transform: rotate(90deg);
+        }
+        .popup-content .icon-big {
+            font-size: 4rem;
+            margin-bottom: 10px;
+        }
+        .popup-content h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: #3d352a;
+            margin-bottom: 8px;
+        }
+        .popup-content h2:after {
+            content: '';
+        }
+        .popup-content p {
+            color: #5f5546;
+            font-size: 1.05rem;
+            margin-bottom: 24px;
+        }
+        .popup-content .btn {
+            width: 100%;
+            padding: 16px;
+            font-size: 1.1rem;
+        }
+        .popup-content .btn-secondary {
+            margin-top: 12px;
+            background: transparent;
+            color: #c9a77b;
+            border: 2px solid #c9a77b;
+        }
+        .popup-content .btn-secondary:hover {
+            background: #c9a77b;
+            color: #fff;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes slideUp {
+            from { transform: translateY(40px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        /* ---- Адаптив ---- */
+        @media (max-width: 768px) {
+            .hero-grid,
+            .trial-wrapper,
+            .contacts-map-wrapper {
+                grid-template-columns: 1fr;
+            }
+            .hero-text h1 {
+                font-size: 2.4rem;
+            }
+            .header-flex {
+                flex-direction: column;
+                align-items: stretch;
+                text-align: center;
+            }
+            .header-contacts {
+                justify-content: center;
+                font-size: 0.75rem;
+                gap: 10px;
+            }
+            .header-contacts .divider {
+                display: none;
+            }
+            nav {
+                gap: 14px;
+                justify-content: center;
+            }
+            h2 {
+                font-size: 1.9rem;
+            }
+            .trial-form {
+                padding: 25px 20px;
+            }
+            .popup-content {
+                padding: 30px 20px;
+            }
+            .map-container {
+                min-height: 250px;
+            }
+            .map-container iframe {
+                min-height: 250px;
+            }
+            .gallery-btn {
+                width: 36px;
+                height: 36px;
+                font-size: 1.2rem;
+            }
+            .gallery-btn.prev {
+                left: 8px;
+            }
+            .gallery-btn.next {
+                right: 8px;
+            }
+        }
+        @media (max-width: 480px) {
+            .header-contacts {
+                flex-direction: column;
+                gap: 4px;
+                font-size: 0.7rem;
+            }
+            .header-contacts .contact-item {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ====== ШАПКА (с адресами и телефонами) ====== -->
+<header>
+    <div class="container header-flex">
+        <div class="logo">Центр <span>Практика</span></div>
+        <div class="header-contacts">
+            <span class="contact-item">
+                <span class="icon">📍</span>
+                <a href="#contacts">пр. Ленина, 25к1</a>
+            </span>
+            <span class="divider">|</span>
+            <span class="contact-item">
+                <span class="icon">📍</span>
+                <a href="#contacts">пр. М. Горького, 26</a>
+            </span>
+            <span class="divider">|</span>
+            <span class="contact-item">
+                <span class="icon">📞</span>
+                <a href="tel:+79523108899">+7 (952) 310-88-99</a>
+            </span>
+            <span class="divider">|</span>
+            <span class="contact-item">
+                <span class="icon">📞</span>
+                <a href="tel:+79276686268">+7 (927) 668-62-68</a>
+            </span>
+        </div>
+        <nav>
+            <a href="#directions">Направления</a>
+            <a href="#gallery">Наше пространство</a>
+            <a href="#trainers">Тренеры</a>
+            <a href="#schedule">Расписание</a>
+            <a href="#reviews">Дыхание благодарности</a>
+            <a href="#trial">Пробная тренировка</a>
+            <a href="#contacts">Как нас найти</a>
+        </nav>
+    </div>
+</header>
+
+<!-- ====== ГЛАВНЫЙ ЭКРАН ====== -->
+<section id="home">
+    <div class="container hero-grid">
+        <div class="hero-text">
+            <h1>Начните заниматься <br /><span>йогой с нами!</span></h1>
+            <p>Центр «Практика» — 10 лет развиваем йога-движение в Чебоксарах. Стали центром притяжения для многих людей, вставших на путь здоровой осознанности.</p>
+            <a href="#trial" class="btn">Записаться на пробную</a>
+        </div>
+        <div class="hero-image"></div>
+    </div>
+</section>
+
+<!-- ====== НАПРАВЛЕНИЯ ====== -->
+<section id="directions">
+    <div class="container">
+        <h2>Направления</h2>
+        <div class="directions-grid">
+            <div class="dir-item animate-on-scroll">
+                <div class="icon float-animation">🧘</div>
+                <h3>Аэройога</h3>
+                <p>Занятия в гамаках для расслабления позвоночника</p>
+            </div>
+            <div class="dir-item animate-on-scroll">
+                <div class="icon float-animation">🧘‍♀️</div>
+                <h3>Хатха-йога</h3>
+                <p>Классическая практика для тела и дыхания</p>
+            </div>
+            <div class="dir-item animate-on-scroll">
+                <div class="icon float-animation">🔥</div>
+                <h3>Хатха-Виньяса Йога</h3>
+                <p>Динамичная практика, связка движений с дыханием</p>
+            </div>
+            <div class="dir-item animate-on-scroll">
+                <div class="icon float-animation">🤰</div>
+                <h3>Йога для беременных</h3>
+                <p>Мягкая подготовка к родам, укрепление тела</p>
+            </div>
+            <div class="dir-item animate-on-scroll">
+                <div class="icon float-animation">💪</div>
+                <h3>Йогатерапия позвоночника</h3>
+                <p>Восстановление и укрепление спины</p>
+            </div>
+            <div class="dir-item animate-on-scroll">
+                <div class="icon float-animation">🌈</div>
+                <h3>Универсальная йога</h3>
+                <p>Подходит для всех уровней подготовки</p>
+            </div>
+            <div class="dir-item animate-on-scroll">
+                <div class="icon float-animation">🌱</div>
+                <h3>Йога для начинающих</h3>
+                <p>Первые шаги в практике с поддержкой</p>
+            </div>
+            <div class="dir-item animate-on-scroll">
+                <div class="icon float-animation">💃</div>
+                <h3>Афро-танцы</h3>
+                <p>Энергичные ритмы и пластика</p>
+            </div>
+            <div class="dir-item animate-on-scroll">
+                <div class="icon float-animation">🕌</div>
+                <h3>Восточные танцы</h3>
+                <p>Грация, пластика, музыкальность</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ====== НАШЕ ПРОСТРАНСТВО (ГАЛЕРЕЯ) ====== -->
+<section id="gallery">
+    <div class="container">
+        <h2>Наше пространство</h2>
+        <div class="gallery-container">
+            <div class="gallery-slides" id="gallerySlides">
+                <div class="gallery-slide">
+                    <div class="placeholder-text">
+                        <span class="icon-big">🧘</span>
+                        <span>Зал для групповых занятий</span>
+                        <span style="font-size:0.85rem; color:#7a6e5e;">Добавьте сюда ваше фото</span>
+                    </div>
+                </div>
+                <div class="gallery-slide">
+                    <div class="placeholder-text">
+                        <span class="icon-big">🌿</span>
+                        <span>Уютная зона отдыха</span>
+                        <span style="font-size:0.85rem; color:#7a6e5e;">Добавьте сюда ваше фото</span>
+                    </div>
+                </div>
+                <div class="gallery-slide">
+                    <div class="placeholder-text">
+                        <span class="icon-big">🕯️</span>
+                        <span>Атмосфера спокойствия</span>
+                        <span style="font-size:0.85rem; color:#7a6e5e;">Добавьте сюда ваше фото</span>
+                    </div>
+                </div>
+                <div class="gallery-slide">
+                    <div class="placeholder-text">
+                        <span class="icon-big">🌸</span>
+                        <span>Детская йога</span>
+                        <span style="font-size:0.85rem; color:#7a6e5e;">Добавьте сюда ваше фото</span>
+                    </div>
+                </div>
+            </div>
+            <button class="gallery-btn prev" id="galleryPrev">‹</button>
+            <button class="gallery-btn next" id="galleryNext">›</button>
+        </div>
+        <div class="gallery-dots" id="galleryDots"></div>
+    </div>
+</section>
+
+<!-- ====== ТРЕНЕРЫ ====== -->
+<section id="trainers">
+    <div class="container">
+        <h2>Наши тренеры</h2>
+        <div class="trainers-grid">
+            <div class="trainer-card animate-on-scroll">
+                <div class="trainer-avatar">
+                    <img src="https://via.placeholder.com/100/efe6dc/ffffff?text=+" alt="Анна Смирнова" />
+                </div>
+                <h3>Анна Смирнова</h3>
+                <div class="spec">Хатха-йога, Виньяса</div>
+                <p>Опыт 10 лет. Сертифицированный преподаватель, автор курсов по осознанному дыханию.</p>
+            </div>
+            <div class="trainer-card animate-on-scroll">
+                <div class="trainer-avatar">
+                    <img src="https://via.placeholder.com/100/efe6dc/ffffff?text=+" alt="Дмитрий Волков" />
+                </div>
+                <h3>Дмитрий Волков</h3>
+                <div class="spec">Аэройога, Йогатерапия</div>
+                <p>Мастер спорта. Помогает восстановить здоровье позвоночника через йогу.</p>
+            </div>
+            <div class="trainer-card animate-on-scroll">
+                <div class="trainer-avatar">
+                    <img src="https://via.placeholder.com/100/efe6dc/ffffff?text=+" alt="Екатерина Ли" />
+                </div>
+                <h3>Екатерина Ли</h3>
+                <div class="spec">Йога для беременных</div>
+                <p>Перинатальный инструктор, помогает мягко подготовиться к родам.</p>
+            </div>
+            <div class="trainer-card animate-on-scroll">
+                <div class="trainer-avatar">
+                    <img src="https://via.placeholder.com/100/efe6dc/ffffff?text=+" alt="Мария Орлова" />
+                </div>
+                <h3>Мария Орлова</h3>
+                <div class="spec">Универсальная йога</div>
+                <p>Помогает новичкам полюбить йогу и выстроить регулярную практику.</p>
+            </div>
+            <div class="trainer-card animate-on-scroll">
+                <div class="trainer-avatar">
+                    <img src="https://via.placeholder.com/100/efe6dc/ffffff?text=+" alt="Иван Петров" />
+                </div>
+                <h3>Иван Петров</h3>
+                <div class="spec">Афро-танцы, Восточные танцы</div>
+                <p>Хореограф с 8-летним стажем, привносит энергию и ритм в занятия.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ====== РАСПИСАНИЕ (С ВКЛАДКАМИ) ====== -->
+<section id="schedule">
+    <div class="container">
+        <h2>Расписание занятий</h2>
+
+        <!-- Вкладки -->
+        <div class="schedule-tabs">
+            <button class="schedule-tab active" data-tab="center">Филиал Центр</button>
+            <button class="schedule-tab" data-tab="szr">Филиал СЗР</button>
+        </div>
+
+        <!-- Вкладка: Центр (объединённые 3 календаря) -->
+        <div class="calendar-tab-content active" id="tab-center">
+            <div class="calendar-wrapper">
+                <div class="calendar-icon">
+                    <span class="icon-line"></span>
+                    <span>📅 Актуальное расписание</span>
+                    <span class="icon-line"></span>
+                </div>
+                <!-- Google Calendar: объединённые три календаря Центра -->
+                <iframe 
+                    src="https://calendar.google.com/calendar/embed?src=8ndfusn8qui7je3vcgjlgq1344%40group.calendar.google.com&ctz=Europe%2FMoscow&mode=AGENDA&showPrint=0&showTabs=1&showCalendars=0&showTz=0&dates=20260101%2F20270101&height=600&wkst=1&bgcolor=%23FFFFFF&color=%23B39DDB&src=ob89ojklj5m58uij57p8bs6388%40group.calendar.google.com&color=%234285F4&src=546c75m364gnrbqeba6g2ck63c%40group.calendar.google.com&color=%23E67C73" 
+                    style="border: 0; width: 100%; height: 600px; border-radius: 16px;" 
+                    frameborder="0" 
+                    scrolling="no">
+                </iframe>
+            </div>
+        </div>
+
+        <!-- Вкладка: СЗР (один календарь) -->
+        <div class="calendar-tab-content" id="tab-szr">
+            <div class="calendar-wrapper">
+                <div class="calendar-icon">
+                    <span class="icon-line"></span>
+                    <span>📅 Актуальное расписание</span>
+                    <span class="icon-line"></span>
+                </div>
+                <!-- Google Calendar: СЗР -->
+                <iframe 
+                    src="https://calendar.google.com/calendar/embed?src=f1ibkv6sasr7e80581uet6lvh0%40group.calendar.google.com&ctz=Europe%2FMoscow&mode=AGENDA&showPrint=0&showTabs=1&showCalendars=0&showTz=0&dates=20260101%2F20270101&height=600&wkst=1&bgcolor=%23FFFFFF&color=%23F4A460" 
+                    style="border: 0; width: 100%; height: 600px; border-radius: 16px;" 
+                    frameborder="0" 
+                    scrolling="no">
+                </iframe>
+            </div>
+        </div>
+
+        <!-- Ссылка под календарём -->
+        <p style="text-align: center; margin-top: 20px; font-size: 0.9rem; color: #7a6e5e;">
+            📱 Не отображается календарь? 
+            <a href="https://calendar.google.com/calendar/embed?src=8ndfusn8qui7je3vcgjlgq1344%40group.calendar.google.com&ctz=Europe%2FMoscow" 
+               target="_blank" 
+               style="color: #c9a77b; text-decoration: underline;">
+               Открыть в новой вкладке
+            </a>
+        </p>
+    </div>
+</section>
+
+<!-- ====== ДЫХАНИЕ БЛАГОДАРНОСТИ (ОТЗЫВЫ) ====== -->
+<section id="reviews">
+    <div class="container">
+        <h2>Дыхание благодарности</h2>
+        <p style="text-align:center; max-width:600px; margin:-20px auto 40px; color:#6b6153; font-size:1.1rem;">
+            Слова наших учеников, которые согревают сердце
+        </p>
+        <div class="reviews-grid">
+            <div class="review-card animate-on-scroll">
+                <span class="review-icon">🌸</span>
+                <p class="review-text">«Благодаря центру "Практика" я заново открыла своё тело. Йога помогла мне справиться со стрессом и обрести внутренний баланс. Тренеры — настоящие профессионалы с душой!»</p>
+                <div class="review-author">Екатерина И.<span>занимается 1 год</span></div>
+            </div>
+            <div class="review-card animate-on-scroll">
+                <span class="review-icon">🕯️</span>
+                <p class="review-text">«Огромная благодарность за тёплую атмосферу и индивидуальный подход! Пришла с болями в спине, а теперь чувствую лёгкость и гибкость. Йогатерапия позвоночника творит чудеса.»</p>
+                <div class="review-author">Анна С.<span>занимается 6 месяцев</span></div>
+            </div>
+            <div class="review-card animate-on-scroll">
+                <span class="review-icon">🧘‍♀️</span>
+                <p class="review-text">«Я боялась, что йога не для меня, но в "Практике" я почувствовала поддержку с первого занятия. Теперь это моё любимое место для восстановления сил и душевного равновесия.»</p>
+                <div class="review-author">Мария В.<span>занимается 3 месяца</span></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ====== ЗАЯВКА НА ПРОБНУЮ ТРЕНИРОВКУ ====== -->
+<section id="trial">
+    <div class="container">
+        <h2>Пробная тренировка</h2>
+        <div class="trial-wrapper">
+            <div class="trial-info">
+                <h3>Хотите попробовать? 🧘</h3>
+                <ul>
+                    <li><span class="check">✅</span> Первое занятие <strong>бесплатно</strong></li>
+                    <li><span class="check">✅</span> Выберите удобное направление</li>
+                    <li><span class="check">✅</span> Индивидуальный подход к новичкам</li>
+                    <li><span class="check">✅</span> Все необходимые коврики предоставляем</li>
+                    <li><span class="check">✅</span> После тренировки — чай и общение</li>
+                </ul>
+                <p style="margin-top: 24px; font-size: 0.95rem; color: #6b6153;">
+                    ⏳ Осталось <strong>12 мест</strong> на эту неделю
+                </p>
+            </div>
+
+            <div class="trial-form">
+                <h3>📝 Запишитесь прямо сейчас!</h3>
+                <form id="trialForm" action="https://formspree.io/f/ваш_код_здесь" method="POST">
+                    <input type="hidden" name="_subject" value="Заявка на пробную тренировку" />
+
+                    <label for="trialName">Ваше имя *</label>
+                    <input type="text" id="trialName" name="name" placeholder="Например: Екатерина" required />
+
+                    <label for="trialPhone">Телефон *</label>
+                    <input type="tel" id="trialPhone" name="phone" placeholder="+7 (999) 123-45-67" required />
+
+                    <label for="trialEmail">Email</label>
+                    <input type="email" id="trialEmail" name="email" placeholder="example@mail.ru" />
+
+                    <label for="trialDirection">Направление *</label>
+                    <select id="trialDirection" name="direction" required>
+                        <option value="">Выберите направление</option>
+                        <option value="Аэройога">Аэройога</option>
+                        <option value="Хатха-йога">Хатха-йога</option>
+                        <option value="Хатха-Виньяса Йога">Хатха-Виньяса Йога</option>
+                        <option value="Йога для беременных">Йога для беременных</option>
+                        <option value="Йогатерапия позвоночника">Йогатерапия позвоночника</option>
+                        <option value="Универсальная йога">Универсальная йога</option>
+                        <option value="Йога для начинающих">Йога для начинающих</option>
+                        <option value="Афро-танцы">Афро-танцы</option>
+                        <option value="Восточные танцы">Восточные танцы</option>
+                    </select>
+
+                    <label for="trialDate">Желаемая дата</label>
+                    <input type="date" id="trialDate" name="date" />
+
+                    <label for="trialTime">Желаемое время</label>
+                    <select id="trialTime" name="time">
+                        <option value="">Выберите время</option>
+                        <option value="09:00">09:00</option>
+                        <option value="10:00">10:00</option>
+                        <option value="11:00">11:00</option>
+                        <option value="12:00">12:00</option>
+                        <option value="17:00">17:00</option>
+                        <option value="18:00">18:00</option>
+                        <option value="19:00">19:00</option>
+                        <option value="20:00">20:00</option>
+                    </select>
+
+                    <label for="trialComment">Комментарий (опционально)</label>
+                    <textarea id="trialComment" name="comment" placeholder="Уровень подготовки, пожелания, вопросы..."></textarea>
+
+                    <button type="submit" class="btn">✉️ Отправить заявку</button>
+                </form>
+                <div id="trialFeedback"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ====== КАРТА + КОНТАКТЫ ====== -->
+<section id="contacts">
+    <div class="container">
+        <h2>Как нас найти</h2>
+        <div class="contacts-map-wrapper">
+            <div class="contact-info">
+                <p><span class="icon">📍</span> <strong>Адреса студий:</strong></p>
+                <p style="padding-left: 30px; margin-top: -10px;">пр. М. Горького, 26</p>
+                <p style="padding-left: 30px; margin-top: -10px;">пр. Ленина, 25к1</p>
+                <p><span class="icon">📞</span> <strong>Телефоны:</strong></p>
+                <p style="padding-left: 30px; margin-top: -10px;">пр. М. Горького: <a href="tel:+79276686268" style="color:#2d2a24; text-decoration:none;">+7 (927) 668-62-68</a></p>
+                <p style="padding-left: 30px; margin-top: -10px;">пр. Ленина: <a href="tel:+79523108899" style="color:#2d2a24; text-decoration:none;">+7 (952) 310-88-99</a></p>
+                <p><span class="icon">✉️</span> <strong>Email:</strong> <a href="mailto:info@yoga-che.ru" style="color:#2d2a24; text-decoration:none;">info@yoga-che.ru</a></p>
+                <p><span class="icon">🕐</span> <strong>Часы работы:</strong> 08:00 – 22:00, без выходных</p>
+                <p style="margin-top:20px; font-size:0.95rem; color:#6b6153;">Мы в соцсетях: @praktika_cheb</p>
+            </div>
+            <div class="map-container">
+                <iframe src="https://yandex.ru/map-widget/v1/?um=constructor%3A8d8a7b9d3e2c1f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0&amp;source=constructor" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ====== ФУТЕР ====== -->
+<footer>
+    <div class="container">
+        <p>© 2026 Центр йоги «Практика», Все права защищены. Сделано с <span>❤️</span> для гармонии.</p>
+    </div>
+</footer>
+
+<!-- ====== ВСПЛЫВАЮЩЕЕ ОКНО ====== -->
+<div class="popup-overlay" id="popupOverlay">
+    <div class="popup-content">
+        <button class="popup-close" id="popupCloseBtn">&times;</button>
+        <div class="icon-big">🧘</div>
+        <h2>Попробуйте бесплатно!</h2>
+        <p>Запишитесь на пробное занятие и познакомьтесь с нашими тренерами.</p>
+        <a href="#trial" class="btn" id="popupTrialBtn">Записаться на пробную</a>
+        <button class="btn btn-secondary" id="popupCallBtn" style="margin-top: 12px; width:100%;">Заказать звонок</button>
+    </div>
+</div>
+
+<!-- ====== JavaScript ====== -->
+<script>
+    // ----- ГАЛЕРЕЯ -----
+    (function() {
+        const slidesContainer = document.getElementById('gallerySlides');
+        const slides = slidesContainer.querySelectorAll('.gallery-slide');
+        const prevBtn = document.getElementById('galleryPrev');
+        const nextBtn = document.getElementById('galleryNext');
+        const dotsContainer = document.getElementById('galleryDots');
+
+        let currentIndex = 0;
+        const totalSlides = slides.length;
+
+        slides.forEach((_, index) => {
+            const dot = document.createElement('button');
+            dot.classList.add('gallery-dot');
+            if (index === 0) dot.classList.add('active');
+            dot.addEventListener('click', () => goToSlide(index));
+            dotsContainer.appendChild(dot);
+        });
+
+        const dots = dotsContainer.querySelectorAll('.gallery-dot');
+
+        function goToSlide(index) {
+            if (index < 0) index = totalSlides - 1;
+            if (index >= totalSlides) index = 0;
+            currentIndex = index;
+            slidesContainer.style.transform = `translateX(-${currentIndex * 100}%)`;
+            dots.forEach((dot, i) => {
+                dot.classList.toggle('active', i === currentIndex);
+            });
+        }
+
+        prevBtn.addEventListener('click', () => goToSlide(currentIndex - 1));
+        nextBtn.addEventListener('click', () => goToSlide(currentIndex + 1));
+
+        let autoplayInterval = setInterval(() => goToSlide(currentIndex + 1), 5000);
+        const galleryContainer = document.querySelector('.gallery-container');
+        galleryContainer.addEventListener('mouseenter', () => clearInterval(autoplayInterval));
+        galleryContainer.addEventListener('mouseleave', () => {
+            autoplayInterval = setInterval(() => goToSlide(currentIndex + 1), 5000);
+        });
+    })();
+
+    // ----- ВКЛАДКИ РАСПИСАНИЯ -----
+    document.addEventListener('DOMContentLoaded', function() {
+        const tabs = document.querySelectorAll('.schedule-tab');
+        const contents = {
+            center: document.getElementById('tab-center'),
+            szr: document.getElementById('tab-szr')
+        };
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', function() {
+                // Убираем активный класс у всех вкладок
+                tabs.forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+
+                // Скрываем все содержимое
+                Object.values(contents).forEach(content => {
+                    content.classList.remove('active');
+                });
+
+                // Показываем нужное содержимое
+                const tabId = this.dataset.tab;
+                if (contents[tabId]) {
+                    contents[tabId].classList.add('active');
+                }
+            });
+        });
+    });
+
+    // ----- ВСПЛЫВАЮЩЕЕ ОКНО -----
+    document.addEventListener('DOMContentLoaded', function() {
+        const popup = document.getElementById('popupOverlay');
+        const closeBtn = document.getElementById('popupCloseBtn');
+        const trialBtn = document.getElementById('popupTrialBtn');
+        const callBtn = document.getElementById('popupCallBtn');
+
+        setTimeout(function() {
+            popup.classList.add('active');
+        }, 3000);
+
+        closeBtn.addEventListener('click', function() {
+            popup.classList.remove('active');
+        });
+
+        popup.addEventListener('click', function(e) {
+            if (e.target === popup) {
+                popup.classList.remove('active');
+            }
+        });
+
+        trialBtn.addEventListener('click', function(e) {
+            popup.classList.remove('active');
+            setTimeout(function() {
+                document.getElementById('trial').scrollIntoView({ behavior: 'smooth' });
+            }, 300);
+        });
+
+        callBtn.addEventListener('click', function(e) {
+            popup.classList.remove('active');
+            setTimeout(function() {
+                document.getElementById('contacts').scrollIntoView({ behavior: 'smooth' });
+            }, 300);
+        });
+    });
+
+    // ----- ФОРМА ПРОБНОЙ ТРЕНИРОВКИ -----
+    const trialForm = document.getElementById('trialForm');
+    const trialFeedback = document.getElementById('trialFeedback');
+
+    if (trialForm) {
+        trialForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const formData = new FormData(trialForm);
+            const response = await fetch(trialForm.action, {
+                method: 'POST',
+                body: formData,
+                headers: {
+                    'Accept': 'application/json'
+                }
+            });
+
+            if (response.ok) {
+                trialFeedback.innerHTML = '🎉 Спасибо! Мы свяжемся с вами в ближайшее время.';
+                trialForm.reset();
+            } else {
+                trialFeedback.innerHTML = '❌ Что-то пошло не так. Попробуйте позже или позвоните нам.';
+            }
+        });
+    }
+
+    // ===== АНИМАЦИИ ПРИ ПРОКРУТКЕ =====
+    (function() {
+        const animatedElements = document.querySelectorAll('.animate-on-scroll');
+
+        function checkVisibility() {
+            animatedElements.forEach(element => {
+                const rect = element.getBoundingClientRect();
+                const windowHeight = window.innerHeight || document.documentElement.clientHeight;
+
+                if (rect.top <= windowHeight - 100) {
+                    element.classList.add('visible');
+                }
+            });
+        }
+
+        window.addEventListener('load', checkVisibility);
+        window.addEventListener('scroll', checkVisibility);
+        window.addEventListener('resize', checkVisibility);
+
+        document.querySelectorAll('.review-card.animate-on-scroll, .trainer-card.animate-on-scroll').forEach((card, index) => {
+            card.style.transitionDelay = `${index * 0.15}s`;
+        });
+
+        document.querySelectorAll('.dir-item.animate-on-scroll').forEach((item, index) => {
+            item.style.transitionDelay = `${index * 0.08}s`;
+        });
+    })();
+</script>
+
+</body>
+</html>
